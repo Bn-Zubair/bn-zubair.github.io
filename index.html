@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abubakr Olaniyi Zubair | AI-First Product Engineer</title>
+<meta name="description" content="Abubakr Olaniyi Zubair, AI-First Product Engineer and Electrical/Electronics Engineer in Lagos, Nigeria. Web platforms, AI prototypes, IT operations and smart-metering support.">
+<meta property="og:title" content="Abubakr Olaniyi Zubair | AI-First Product Engineer">
+<meta property="og:description" content="I build and ship web products end to end, and verify them before they go live.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314162B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23FDFDFB' text-anchor='middle'%3EAZ%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23FF5C39'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     HOW TO EDIT THIS SITE
+     Everything you need to change lives in the CONTENT object in
+     the <script> near the bottom (search for "EDIT YOUR CONTENT
+     HERE"). Text, projects, links, a photo, a CV link and client
+     reviews are all set there. You never need to touch the HTML
+     or CSS.
+
+     HOW TO PUBLISH ON GITHUB PAGES
+     Repository: https://github.com/Bn-Zubair/portfolio
+     1. Upload this index.html and the images folder to the top
+        level of the repository (keep the folder name "images").
+     2. Settings > Pages > Source: "Deploy from a branch", branch
+        "main", folder "/ (root)". Save.
+     3. After a minute the site is live at
+        https://bn-zubair.github.io/portfolio/
+     Optional: add photo.jpg and cv.pdf to the same repository and
+     set photoUrl: "photo.jpg" and cvUrl: "cv.pdf" below.
+     ============================================================ -->
+
+<style>
+  :root{
+    --ink:#14162B;
+    --ink-soft:#4b4e63;
+    --paper:#FDFDFB;
+    --paper-dim:#F4F3EE;
+    --accent:#FF5C39;
+    --accent-2:#1F8A70;
+    --line:#E4E1D9;
+    --radius:14px;
+    --maxw:1140px;
+    --ff-display:'Bricolage Grotesque', system-ui, sans-serif;
+    --ff-body:'Inter', system-ui, sans-serif;
+    --ff-mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff-body);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;z-index:100;}
+  .skip:focus{left:12px;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  h1,h2,h3,h4{font-family:var(--ff-display);font-weight:700;letter-spacing:-0.02em;margin:0;}
+  h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;}
+
+  .eyebrow{font-family:var(--ff-mono);font-size:13px;letter-spacing:0.02em;color:var(--accent-2);display:inline-flex;align-items:center;gap:8px;}
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{position:sticky;top:0;z-index:50;background:rgba(253,253,251,0.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{font-family:var(--ff-display);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px;position:relative;}
+  .brand .mark::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--paper);}
+  nav.links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  nav.links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-soft);padding:6px 2px;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;}
+  nav.links a:hover,nav.links a.active{color:var(--ink);border-color:var(--accent);}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper) !important;font-weight:600;font-size:14.5px;padding:10px 18px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);transition:transform .15s ease,background .15s ease,border-color .15s ease;cursor:pointer;font-family:var(--ff-body);}
+  .btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--ink) !important;}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper) !important;border-color:var(--ink);}
+
+  main{min-height:60vh;}
+  main:focus{outline:none;}
+  .sec{padding:72px 0;}
+  .sec-tight{padding:40px 0;}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
+  .sec-head p{margin:10px 0 0;color:var(--ink-soft);max-width:60ch;}
+  .divider{border:none;border-top:1px solid var(--line);margin:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;padding:68px 0 48px;}
+  .hero h1{font-size:clamp(42px,6.4vw,76px);line-height:0.96;margin-top:16px;}
+  .hero h1 span{display:block;}
+  .hero .role{margin-top:18px;font-family:var(--ff-display);font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink);}
+  .hero .bio{margin-top:16px;font-size:17px;color:var(--ink-soft);max-width:54ch;}
+  .cta-row{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* Rating plate: the hero's signature, modelled on an equipment nameplate */
+  .plate{justify-self:end;width:100%;max-width:400px;transform:rotate(2deg);background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:22px 22px 18px;position:relative;box-shadow:0 18px 40px -22px rgba(20,22,43,.55);}
+  .plate::before,.plate::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#2b2e4a;box-shadow:inset 0 0 0 2px #3a3d5c;top:12px;}
+  .plate::before{left:12px;} .plate::after{right:12px;}
+  .plate-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--ff-mono);font-size:12px;color:#aeb1c9;padding:0 14px 14px;border-bottom:1px solid #2f3250;}
+  .plate-top .live{display:inline-flex;align-items:center;gap:7px;color:#7fe0bf;}
+  .plate-top .live i{width:7px;height:7px;border-radius:50%;background:#3fd09a;box-shadow:0 0 0 4px rgba(63,208,154,.15);}
+  .plate dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;}
+  .plate dt,.plate dd{margin:0;padding:11px 4px;border-bottom:1px dashed #2f3250;font-size:14px;}
+  .plate dt{font-family:var(--ff-mono);font-size:12px;color:#aeb1c9;padding-right:16px;white-space:nowrap;}
+  .plate dd{font-weight:500;}
+  .plate dl > :nth-last-child(-n+2){border-bottom:none;}
+  .plate-foot{margin-top:10px;font-family:var(--ff-mono);font-size:11.5px;color:#8a8daa;display:flex;justify-content:space-between;}
+  .photo-frame{justify-self:end;width:100%;max-width:380px;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;transform:rotate(2deg);border:1px solid var(--line);}
+  .photo-frame img{width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- PROOF STRIP ---------- */
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-dim);}
+  .proof div{padding:20px 22px;border-right:1px solid var(--line);}
+  .proof div:last-child{border-right:none;}
+  .proof b{display:block;font-family:var(--ff-display);font-size:30px;line-height:1;letter-spacing:-0.02em;}
+  .proof span{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- DESK CARDS (from the sketch) ---------- */
+  .desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;padding:10px 0;}
+  .desk-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 24px;text-decoration:none;color:var(--ink);transform:rotate(var(--tilt,-2deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease;box-shadow:0 1px 0 var(--line);}
+  .desk-card:nth-child(1){--tilt:-2.5deg;} .desk-card:nth-child(2){--tilt:1.5deg;} .desk-card:nth-child(3){--tilt:-1deg;} .desk-card:nth-child(4){--tilt:2deg;}
+  .desk-card:hover,.desk-card:focus-visible{transform:rotate(0deg) translateY(-4px);box-shadow:0 14px 28px -14px rgba(20,22,43,.28);border-color:var(--ink);}
+  .desk-card h3{font-size:19px;}
+  .desk-card .tagline{margin-top:6px;font-size:14px;color:var(--ink-soft);}
+  .desk-card .go{margin-top:14px;display:inline-block;font-family:var(--ff-mono);font-size:12.5px;color:var(--accent);}
+
+  .mark{}
+  .medium-mark{width:100%;height:74px;border-radius:8px;margin-bottom:16px;position:relative;background:var(--paper-dim);border:1px solid var(--line);overflow:hidden;}
+  /* web: browser window */
+  .medium-mark.web::before{content:"";position:absolute;left:10px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:14px 0 0 var(--line),28px 0 0 var(--line);}
+  .medium-mark.web::after{content:"";position:absolute;left:10px;right:10px;top:26px;bottom:10px;border:1px solid var(--line);border-radius:4px;background:repeating-linear-gradient(180deg,transparent 0 9px,var(--line) 9px 10px);}
+  /* ai: nodes */
+  .medium-mark.ai::before{content:"";position:absolute;left:18%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--accent);transform:translateY(-50%);box-shadow:50px -18px 0 var(--accent-2),50px 18px 0 var(--accent-2),100px 0 0 var(--ink);}
+  .medium-mark.ai::after{content:"";position:absolute;left:calc(18% + 10px);top:28px;width:96px;height:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  /* ops: meter dial */
+  .medium-mark.ops::before{content:"";position:absolute;left:50%;top:14px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:2px solid var(--line);border-bottom-color:transparent;border-left-color:var(--accent-2);border-top-color:var(--accent-2);}
+  .medium-mark.ops::after{content:"";position:absolute;left:50%;top:44px;width:28px;height:2px;background:var(--accent);transform-origin:left center;transform:rotate(-38deg);}
+  /* research: lines of text + citation */
+  .medium-mark.research::before{content:"";position:absolute;left:14px;right:38%;top:16px;height:44px;background:repeating-linear-gradient(180deg,var(--line) 0 3px,transparent 3px 11px);}
+  .medium-mark.research::after{content:"[1]";position:absolute;right:16px;top:22px;font-family:var(--ff-mono);font-size:14px;color:var(--accent);}
+
+  /* ---------- FEATURED CASE STUDY ---------- */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden;}
+  .feature-copy{padding:34px 34px 30px;}
+  .feature-copy h3{font-size:clamp(24px,2.8vw,32px);margin-top:12px;line-height:1.1;}
+  .feature-copy p{color:var(--ink-soft);margin:14px 0 0;}
+  .feature-copy ul{margin:16px 0 0;padding-left:18px;color:var(--ink);}
+  .feature-copy li{margin:6px 0;}
+  .feature-side{background:var(--ink);color:var(--paper);padding:30px;display:flex;flex-direction:column;gap:18px;}
+  .release-log{list-style:none;margin:0;padding:0;font-size:14px;}
+  .release-log li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #2f3250;}
+  .release-log li:last-child{border-bottom:none;}
+  .release-log time{font-family:var(--ff-mono);font-size:12px;color:#aeb1c9;padding-top:2px;}
+  .feature-side h4{font-size:15px;color:#aeb1c9;font-family:var(--ff-mono);font-weight:500;letter-spacing:0;}
+  .feature-side .btn{align-self:flex-start;background:var(--accent);border-color:var(--accent);}
+  .feature-side .btn:hover{background:var(--paper);color:var(--ink) !important;border-color:var(--paper);}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px;}
+  .timeline li{position:relative;padding:0 0 26px 26px;}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent-2);}
+  .timeline li.now::before{background:var(--accent);border-color:var(--accent);}
+  .timeline .when{font-family:var(--ff-mono);font-size:12.5px;color:var(--ink-soft);}
+  .timeline h4{font-size:18px;margin-top:2px;}
+  .timeline .org{font-size:14.5px;color:var(--ink-soft);}
+  .timeline p{margin:6px 0 0;font-size:15px;max-width:72ch;}
+
+  /* ---------- SERVICE PAGE ---------- */
+  .service-hero{padding:56px 0 16px;}
+  .back-link{font-family:var(--ff-mono);font-size:13px;text-decoration:none;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;margin-bottom:22px;}
+  .back-link:hover{color:var(--accent);}
+  .service-hero h1{font-size:clamp(34px,5vw,54px);margin-top:14px;line-height:1.02;}
+  .service-hero .writeup{margin-top:18px;font-size:17px;color:var(--ink-soft);max-width:66ch;}
+  .offerings{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .offering-pill{font-size:13.5px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper-dim);}
+
+  .showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:22px;}
+  .work-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);display:flex;flex-direction:column;}
+  .work-thumb{aspect-ratio:16/8;display:block;background:var(--paper-dim);border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+  .work-thumb img{width:100%;height:100%;object-fit:cover;}
+  .work-thumb.banner{aspect-ratio:16/10;background:#FDFDFB;}
+  a.work-thumb.banner:hover img{opacity:.92;}
+  .work-thumb .glyph{position:absolute;left:20px;bottom:14px;font-family:var(--ff-display);font-weight:800;font-size:56px;line-height:1;letter-spacing:-0.04em;color:var(--ink);opacity:.9;}
+  .work-thumb .stripe{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(20,22,43,.035) 14px 28px);}
+  .work-thumb .status{position:absolute;right:14px;top:14px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);}
+  .status.live{color:var(--accent-2);border-color:rgba(31,138,112,.35) !important;}
+  .work-info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .work-info h4{font-size:18px;}
+  .work-info .org{font-size:13.5px;color:var(--ink-soft);margin-top:-4px;}
+  .work-info p{margin:0;font-size:14.5px;color:var(--ink);}
+  .work-info ul{margin:2px 0 0;padding-left:18px;font-size:14px;color:var(--ink-soft);}
+  .work-info li{margin:4px 0;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;}
+  .tag{font-family:var(--ff-mono);font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--paper-dim);border:1px solid var(--line);color:var(--ink-soft);}
+  .work-link{font-weight:600;font-size:14px;color:var(--accent-2);text-decoration:none;}
+  .work-link:hover{text-decoration:underline;}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:22px;counter-reset:step;}
+  .step{border-top:2px solid var(--ink);padding-top:14px;}
+  .step::before{counter-increment:step;content:counter(step);font-family:var(--ff-mono);font-size:12.5px;color:var(--accent);}
+  .step h4{font-size:17px;margin-top:4px;}
+  .step p{margin:6px 0 0;font-size:14.5px;color:var(--ink-soft);}
+
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:22px;}
+  .review-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--paper-dim);}
+  .review-card .quote{font-size:15.5px;font-style:italic;margin:0;}
+  .review-card .who{margin:14px 0 0;font-size:13.5px;color:var(--ink-soft);}
+
+  .pubs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px;}
+  .pubs li{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;}
+  .pubs .kind{font-family:var(--ff-mono);font-size:12.5px;color:var(--accent-2);}
+  .pubs h4{font-size:18px;margin-top:4px;line-height:1.25;}
+  .pubs p{margin:8px 0 0;font-size:14.5px;color:var(--ink-soft);}
+
+  .cta-band{margin:56px 0 0;padding:40px 36px;border-radius:var(--radius);background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .cta-band h3{font-size:clamp(22px,2.6vw,28px);color:var(--paper);max-width:28ch;}
+  .cta-band .btn{background:var(--accent);border-color:var(--accent);}
+  .cta-band .btn:hover{background:var(--paper);color:var(--ink) !important;border-color:var(--paper);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 0;align-items:start;}
+  .contact-grid h1{font-size:clamp(32px,5vw,48px);margin-top:14px;line-height:1.05;}
+  .contact-list{margin-top:24px;display:flex;flex-direction:column;}
+  .contact-list a{text-decoration:none;font-size:16px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:14px 0;}
+  .contact-list a span{color:var(--ink-soft);font-size:14px;}
+  .contact-list a:hover{color:var(--accent);}
+  form.contact-form{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--paper-dim);}
+  form.contact-form label{font-size:13.5px;font-weight:500;color:var(--ink-soft);margin-bottom:6px;display:block;}
+  form.contact-form input,form.contact-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:var(--ff-body);font-size:15px;background:var(--paper);color:var(--ink);}
+  form.contact-form textarea{min-height:120px;resize:vertical;}
+  .form-note{font-size:13px;color:var(--ink-soft);margin:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--ink-soft);}
+  .footer-inner nav{display:flex;gap:18px;}
+  .footer-inner a{text-decoration:none;}
+  .footer-inner a:hover{color:var(--accent);}
+
+  /* one orchestrated entrance: the plate settles into place on first load */
+  @keyframes settle{from{opacity:0;transform:rotate(7deg) translateY(18px);}to{opacity:1;transform:rotate(2deg) translateY(0);}}
+  .plate.enter{animation:settle .7s cubic-bezier(.2,.8,.2,1) both .15s;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:40px;}
+    .plate,.photo-frame{justify-self:start;}
+    .feature{grid-template-columns:1fr;}
+    .proof{grid-template-columns:repeat(2,1fr);}
+    .proof div:nth-child(2){border-right:none;}
+    .proof div:nth-child(-n+2){border-bottom:1px solid var(--line);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:820px){
+    .menu-btn{display:inline-block;}
+    nav.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:10px 28px 18px;gap:6px;}
+    nav.links.open{display:flex;}
+    .nav-right .btn{display:none;}
+  }
+  @media (max-width:520px){
+    .wrap,.nav-inner{padding-left:20px;padding-right:20px;}
+    .sec{padding:52px 0;}
+    .feature-copy,.feature-side{padding:24px;}
+    .cta-band{padding:30px 24px;}
+    .desk-card{transform:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<a href="#app" class="skip" onclick="document.getElementById('app').focus();return false;">Skip to content</a>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#/" class="brand"><span class="mark" aria-hidden="true">AZ</span><span id="brandName"></span></a>
+    <nav class="links" id="navLinks" aria-label="Main"></nav>
+    <div class="nav-right">
+      <a href="#/contact" class="btn">Get in touch</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> <span id="footName"></span>. Lagos, Nigeria.</span>
+    <nav id="footLinks" aria-label="Elsewhere"></nav>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT YOUR CONTENT HERE
+   - Text: change any string below.
+   - Photo: set photoUrl (e.g. "photo.jpg" uploaded to the repo).
+     Empty = the rating-plate card shows instead.
+   - CV: set cvUrl (e.g. "cv.pdf") to show a "Download CV" button.
+   - New area of work: copy one object in "services", give it a
+     unique id; it appears in the nav and on the homepage.
+   - Project banners: each project's image field points to a file in
+     the images folder (e.g. images/ijsse.png). Remove the field to
+     fall back to the plain monogram card.
+   - Reviews: add real client quotes to a service's "reviews".
+     The section stays hidden while the list is empty.
+   ============================================================ */
+const CONTENT = {
+  name: "Abubakr Olaniyi Zubair",
+  shortName: "Abubakr Zubair",
+  role: "AI-First Product Engineer and Electrical/Electronics Engineer",
+  bio: "I build and ship web products end to end: requirements, architecture, build, testing, deployment and the fixes after launch. I use AI-accelerated workflows to move fast, and I verify every release against the running system before it goes live. Alongside that, I bring hands-on experience in IT operations and smart-meter communication.",
+  photoUrl: "",
+  cvUrl: "",
+  email: "ao.zubair1@gmail.com",
+  location: "Lagos, Nigeria",
+  socials: [
+    { label: "GitHub", handle: "Bn-Zubair", url: "https://github.com/Bn-Zubair" },
+    { label: "LinkedIn", handle: "abuzubair", url: "https://www.linkedin.com/in/abuzubair/" }
+  ],
+
+  // The hero's rating plate (shown when there is no photo)
+  plate: [
+    ["Role", "AI-First Product Engineer"],
+    ["Discipline", "B.Eng Electrical/Electronics"],
+    ["Based in", "Lagos, Nigeria"],
+    ["NYSC", "Completed, October 2026"],
+    ["Shipping", "intjsse.com"]
+  ],
+
+  // Short, checkable facts under the hero
+  proof: [
+    ["5", "production releases in 10 days on a live journal platform"],
+    ["12", "defects caught on a production replica before users saw them"],
+    ["38", "smart meters back online with the EKEDC field team"],
+    ["2", "publications in 2026: a book chapter and a journal article"]
+  ],
+
+  featured: {
+    title: "IJSSE: a peer-review journal platform, from logo to live",
+    summary: "The International Journal of Signals, Systems and Energy needed a credible home before its first call for papers, run by academics rather than developers. I designed and launched it on Open Journal Systems 3.5 and kept shipping after launch.",
+    points: [
+      "Custom theme, landing page and four plugins, with no changes to OJS core",
+      "Double-anonymised peer review: reviewer invitations, a 26-question review form, recommend-only editors",
+      "Author names scanned out of manuscripts; title pages never reach reviewers",
+      "Every release tested end to end on a local copy of production with Playwright"
+    ],
+    url: "https://intjsse.com",
+    log: [
+      ["13 Dec", "Deputy Editor-in-Chief, 10 reviewers onboarded, role management"],
+      ["11 Dec", "Peer-review workflow and anonymity safeguards"],
+      ["6 Dec", "Editable Editorial Board page"],
+      ["4 Dec", "Email fixed over SMTP; editor-managed withdrawals"],
+      ["20 Nov", "Launch: theme, landing page, publish gate, policies"]
+    ]
+  },
+
+  experience: [
+    { when: "Oct 2025 to now", title: "Associate AI-First Product Engineer", org: "Digimpact Africa", now: true,
+      text: "Engineer and deploy full-stack web solutions (PHP/WordPress, OJS, JavaScript, GitHub, Vercel), owning requirements, architecture, code review, QA and production debugging." },
+    { when: "2025 to Oct 2026", title: "NYSC Intern, Meter Acquisition, Testing and Communication", org: "Eko Electricity Distribution Company (EKEDC)",
+      text: "Processed around 70 meter and vending tickets a week, provisioned Key Customer Group meters, and troubleshot smart-meter communication through to the Head-End System." },
+    { when: "2025 to now", title: "IT Officer", org: "Fushaa Arabic Academy", now: true,
+      text: "Run the academy's learning portal and accounts, act as liaison with the portal provider, and coordinate online meetings and programmes." },
+    { when: "2025 to now", title: "Volunteer, website and communications", org: "Lagos Youth Development Institute (LYDI)", now: true,
+      text: "Maintain the organisation's live website and run its email campaigns through Zoho." },
+    { when: "2024 to Oct 2025", title: "Associate IT Assistant", org: "Digimpact Africa",
+      text: "Supported the Director with reports, presentations, financial projections, pitch materials and proposal research." },
+    { when: "2019 to 2024", title: "B.Eng, Electrical/Electronics Engineering", org: "Olabisi Onabanjo University",
+      text: "Research project on IoT-based energy metering. SIWES placement in alternative and backup power systems at Multisonic Tech, Ibadan (2023)." }
+  ],
+
+  services: [
+    {
+      id: "web", medium: "web", navLabel: "Web platforms",
+      cardTitle: "Web platforms",
+      tagline: "Custom WordPress and OJS builds that teams can run themselves",
+      writeup: "I take a site from requirements to a live, maintainable platform: custom themes and plugins, forms and workflows, deployment, and the troubleshooting after launch. The aim is always a site its owners can update without me.",
+      offerings: ["Custom WordPress themes and plugins", "Open Journal Systems (OJS)", "Forms and workflows", "Deployment and production debugging", "Handover and documentation"],
+      process: [
+        ["Pin down the requirements", "Write down what the site must do and decide the open questions with the client before building."],
+        ["Choose the architecture", "Extend the platform rather than fork it, so updates stay safe."],
+        ["Build with AI acceleration", "Use coding agents for speed while reviewing every change myself."],
+        ["Verify before release", "Test real user flows on a copy of production, then ship a reversible release."]
+      ],
+      work: [
+        { image: "images/ijsse.png", glyph: "IJ", title: "IJSSE journal platform", org: "International Journal of Signals, Systems and Energy", status: "Live", url: "https://intjsse.com",
+          blurb: "Peer-review journal platform taken from concept and branding to live publishing.",
+          points: ["Custom theme, landing page and four OJS plugins", "Double-anonymised review with anonymity safeguards", "Seven real submissions within weeks of launch"],
+          tags: ["OJS 3.5", "PHP", "LESS", "JavaScript", "Playwright"] },
+        { image: "images/lydi.png", glyph: "LY", title: "LYDI website and member portal", org: "Lagos Youth Development Institute (volunteer)", status: "Live",
+          blurb: "Custom website and member portal requested by the Director-General.",
+          points: ["Custom plugin and theme for content, applications, events and grants", "Replaced an Elementor build with native Gutenberg", "Took applications for LYLC 2.0"],
+          tags: ["WordPress", "Gutenberg", "PHP", "Custom post types"] },
+        { image: "images/book-launch.png", glyph: "BK", title: "Book-launch website and online store", org: "Confidential client", status: "Delivered",
+          blurb: "Launch site with bespoke review and purchase forms, plus store set-up.",
+          points: ["Amazon KDP upload, pricing and Selar listings", "Interim bank-transfer purchase flow, ready to swap for Paystack"],
+          tags: ["WordPress", "Amazon KDP", "Selar"] },
+        { image: "images/wp-theme.png", glyph: "WP", title: "Custom WordPress theme", org: "Confidential client", status: "Delivered",
+          blurb: "Static HTML pages turned into a working custom WordPress theme.",
+          points: ["Custom post types and Careers and Contact forms with response storage", "Compatibility fixes after deployment to the live site"],
+          tags: ["WordPress", "PHP", "Custom post types"] }
+      ],
+      reviews: []
+    },
+    {
+      id: "ai", medium: "ai", navLabel: "AI prototypes",
+      cardTitle: "AI prototypes",
+      tagline: "LLM-powered tools, from triage to adaptive assessment",
+      writeup: "I build working prototypes that put language models to practical use: classifying reports, scoring confidence, and adapting content to a learner's level. I integrate the APIs, design the logic around them, and test the result like a product.",
+      offerings: ["LLM API integration (Gemini, Groq)", "Classification and confidence scoring", "Adaptive assessment logic", "Rapid prototyping", "Vercel and GitHub deployment"],
+      work: [
+        { image: "images/relay.png", glyph: "RL", title: "Relay", org: "Andela × Open Society Foundations Peace Tech Innovation Challenge, Sep 2026", status: "Prototype",
+          blurb: "Incident-triage proof of concept linking citizen reports to independently verified resolution.",
+          points: ["LLM APIs (Gemini, Groq) for automated classification", "Confidence scoring, responder assignment and SLA tracking", "Case map and Trust Receipts; I wrote about 70% of the implementation"],
+          tags: ["Gemini", "Groq", "Leaflet", "OpenStreetMap"] },
+        { image: "images/kids-tech.png", glyph: "KT", title: "Kids-Tech Academy assessment app", org: "Digimpact Africa", status: "In integration",
+          blurb: "Children's assessment that finds learning gaps and recommends lesson plans.",
+          points: ["Difficulty scoring, level-based question selection and grading", "LLM-assisted question generation and validation", "Badges and interactive quiz interface"],
+          tags: ["JavaScript", "LLMs", "Vercel", "GitHub"] }
+      ],
+      reviews: []
+    },
+    {
+      id: "ops", medium: "ops", navLabel: "IT and metering",
+      cardTitle: "IT and smart metering",
+      tagline: "Meter communication, ticket triage and platform support",
+      writeup: "My engineering background is electrical, and I've applied it in day-to-day operations: provisioning smart-meter communication, troubleshooting faults through to the Head-End System, and keeping learning platforms and their users running.",
+      offerings: ["Meter communication provisioning", "Modem and SIM troubleshooting", "Vending-readiness validation", "Ticket triage (Zoho, CAIMS, BuyPower)", "Portal administration and user support"],
+      work: [
+        { image: "images/ekedc.png", glyph: "EK", title: "Meter acquisition, testing and communication", org: "EKEDC, NYSC placement", status: "2025 to Oct 2026",
+          blurb: "Operations support for smart-meter communication and vending.",
+          points: ["Around 70 tickets a week, closed only once customers could vend", "Field team restored 38 non-communicating meters", "Process flowchart for the MATC SOP: 4 domains, about 25 steps, 11 decision points"],
+          tags: ["CAIMS", "BuyPower", "HES", "Zoho"] },
+        { image: "images/fushaa.png", glyph: "FA", title: "Learning portal administration", org: "Fushaa Arabic Academy", status: "Ongoing",
+          blurb: "Running the academy's online learning portal for students and staff.",
+          points: ["Accounts, access and platform settings", "Liaison with the external portal provider", "Marketing plan and an online-learning proposal for management"],
+          tags: ["Portal admin", "Zoom", "Google Meet"] }
+      ],
+      reviews: []
+    },
+    {
+      id: "research", medium: "research", navLabel: "Research",
+      cardTitle: "Research and writing",
+      tagline: "Published work on health-care technology and IoT",
+      writeup: "I co-author research on technology for resource-constrained settings, from health-care technology management to IoT-enabled medical equipment.",
+      offerings: ["Technical writing", "IoT systems", "Health-care technology", "Research and proposals"],
+      publications: [
+        { kind: "Book chapter, 2026", title: "Health Care Technology Management for Sustainable Self-Reliance in Africa",
+          detail: "Zubair, A. R., Ogundipe, A., Zubair, A. O., and Raji, N. O. In: Trends in Productivity, Engineering Management, and Industrial Engineering, Chapter 6, pp. 145–202. University of Ibadan.",
+          url: "https://doi.org/10.67402/ui108aRZ" },
+        { kind: "Journal article, 2026", title: "Development of an IoT-Enabled Electronic Hospital Bed with Integrated Patient Monitoring for Resource-Constrained Settings",
+          detail: "Ogundipe, A., Zubair, A. R., et al., including Zubair, A. O. Global Journal of Engineering and Technology Advances, 27(3), 159–170." },
+        { kind: "B.Eng research project", title: "IoT-Based Energy Metering",
+          detail: "Researched an IoT-based approach to energy metering and remote monitoring, and how connected devices can support consumption measurement and reporting." }
+      ],
+      reviews: []
+    }
+  ]
+};
+/* ======================= END OF EDITABLE CONTENT ======================= */
+
+
+/* ---------------------------------------------------------------
+   Site engine (routing and rendering). No need to edit this to
+   update your content.
+   --------------------------------------------------------------- */
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const ext = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '';
+
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('brandName').textContent = CONTENT.shortName;
+document.getElementById('footName').textContent = CONTENT.name;
+document.getElementById('footLinks').innerHTML =
+  CONTENT.socials.map(s => `<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join('') +
+  `<a href="mailto:${esc(CONTENT.email)}">Email</a>`;
+
+const navEl = document.getElementById('navLinks');
+navEl.innerHTML = CONTENT.services.map(s => `<a href="#/work/${s.id}" data-route="/work/${s.id}">${esc(s.navLabel)}</a>`).join('')
+  + `<a href="#/contact" data-route="/contact">Contact</a>`;
+const menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = navEl.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+});
+
+let firstLoad = true;
+
+function heroSide(){
+  if (CONTENT.photoUrl) return `<div class="photo-frame"><img src="${esc(CONTENT.photoUrl)}" alt="Photo of ${esc(CONTENT.name)}"></div>`;
+  return `<div class="plate${firstLoad ? ' enter' : ''}" aria-label="Summary">
+    <div class="plate-top"><span>${esc(CONTENT.shortName.toUpperCase())}</span><span class="live"><i></i>Open to work</span></div>
+    <dl>${CONTENT.plate.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="plate-foot"><span>Rated for end-to-end delivery</span><span>Lagos</span></div>
+  </div>`;
+}
+
+function renderHome(){
+  const f = CONTENT.featured;
+  return `
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h1>${CONTENT.name.split(' ').map(w => `<span>${esc(w)}</span>`).join('')}</h1>
+        <p class="role">${esc(CONTENT.role)}</p>
+        <p class="bio">${esc(CONTENT.bio)}</p>
+        <div class="cta-row">
+          <a href="#/work/${CONTENT.services[0].id}" class="btn">See my work</a>
+          ${CONTENT.cvUrl ? `<a href="${esc(CONTENT.cvUrl)}" class="btn ghost" download>Download CV</a>` : `<a href="#/contact" class="btn ghost">Get in touch</a>`}
+        </div>
+      </div>
+      ${heroSide()}
+    </section>
+
+    <div class="proof" role="list">
+      ${CONTENT.proof.map(([n,t]) => `<div role="listitem"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}
+    </div>
+
+    <section class="sec">
+      <div class="sec-head"><div><span class="eyebrow">What I do</span><h2 style="margin-top:10px">Four areas, one way of working</h2></div></div>
+      <div class="desk">
+        ${CONTENT.services.map(s => `
+          <a class="desk-card" href="#/work/${s.id}">
+            <div class="medium-mark ${s.medium}" aria-hidden="true"></div>
+            <h3>${esc(s.cardTitle)}</h3>
+            <p class="tagline">${esc(s.tagline)}</p>
+            <span class="go">View work</span>
+          </a>`).join('')}
+      </div>
+    </section>
+
+    <section class="sec-tight">
+      <div class="feature">
+        <div class="feature-copy">
+          <span class="eyebrow">Featured project</span>
+          <h3>${esc(f.title)}</h3>
+          <p>${esc(f.summary)}</p>
+          <ul>${f.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        </div>
+        <div class="feature-side">
+          <h4>Release log, 2026</h4>
+          <ol class="release-log" reversed>${f.log.map(([d,t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ol>
+          <a class="btn" href="${esc(f.url)}"${ext(f.url)}>Visit intjsse.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><div><span class="eyebrow">Experience</span><h2 style="margin-top:10px">Where I've worked</h2></div></div>
+      <ol class="timeline">
+        ${CONTENT.experience.map(e => `
+          <li class="${e.now ? 'now' : ''}">
+            <span class="when">${esc(e.when)}</span>
+            <h4>${esc(e.title)}</h4>
+            <div class="org">${esc(e.org)}</div>
+            <p>${esc(e.text)}</p>
+          </li>`).join('')}
+      </ol>
+    </section>
+
+    <div class="cta-band">
+      <h3>Looking for someone who ships and verifies? Let's talk.</h3>
+      <a href="#/contact" class="btn">Get in touch</a>
+    </div>
+  </div>`;
+}
+
+function workCard(w){
+  const live = /live/i.test(w.status || '');
+  return `
+  <article class="work-card">
+    ${w.image
+      ? `<a class="work-thumb banner" href="${esc(w.image)}" target="_blank" rel="noopener" aria-label="Open the ${esc(w.title)} summary banner at full size"><img src="${esc(w.image)}" alt="Summary of ${esc(w.title)}: highlights, stack and skills" loading="lazy" width="1440" height="900"></a>`
+      : `<div class="work-thumb"><div class="stripe"></div><span class="glyph" aria-hidden="true">${esc(w.glyph || '')}</span>${w.status ? `<span class="status${live ? ' live' : ''}">${esc(w.status)}</span>` : ''}</div>`}
+    <div class="work-info">
+      <h4>${esc(w.title)}</h4>
+      ${w.org ? `<div class="org">${esc(w.org)}</div>` : ''}
+      <p>${esc(w.blurb)}</p>
+      ${w.points ? `<ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${w.url ? `<a class="work-link" href="${esc(w.url)}"${ext(w.url)}>Visit the site</a>` : ''}
+      ${w.tags && !w.image ? `<div class="tags">${w.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderService(id){
+  const s = CONTENT.services.find(x => x.id === id);
+  if (!s) return renderNotFound();
+  return `
+  <div class="wrap">
+    <section class="service-hero">
+      <a href="#/" class="back-link">Back home</a>
+      <div><span class="eyebrow">${esc(s.navLabel)}</span></div>
+      <h1>${esc(s.cardTitle)}</h1>
+      <p class="writeup">${esc(s.writeup)}</p>
+      <div class="offerings">${s.offerings.map(o => `<span class="offering-pill">${esc(o)}</span>`).join('')}</div>
+    </section>
+
+    ${s.process ? `
+    <section class="sec-tight">
+      <span class="eyebrow">How I work</span>
+      <div class="steps">${s.process.map(([h,p]) => `<div class="step"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div>
+    </section>` : ''}
+
+    ${s.work ? `
+    <section class="sec-tight">
+      <span class="eyebrow">Selected work</span>
+      <div class="showcase-grid">${s.work.map(workCard).join('')}</div>
+    </section>` : ''}
+
+    ${s.publications ? `
+    <section class="sec-tight">
+      <span class="eyebrow">Publications and research</span>
+      <ul class="pubs">${s.publications.map(p => `
+        <li>
+          <div class="kind">${esc(p.kind)}</div>
+          <h4>${esc(p.title)}</h4>
+          <p>${esc(p.detail)}</p>
+          ${p.url ? `<p><a class="work-link" href="${esc(p.url)}"${ext(p.url)}>Read via DOI</a></p>` : ''}
+        </li>`).join('')}
+      </ul>
+    </section>` : ''}
+
+    ${s.reviews && s.reviews.length ? `
+    <section class="sec-tight">
+      <span class="eyebrow">What clients say</span>
+      <div class="reviews-grid">${s.reviews.map(r => `
+        <figure class="review-card" style="margin:0">
+          <blockquote class="quote">“${esc(r.quote)}”</blockquote>
+          <figcaption class="who">${esc(r.name)}, ${esc(r.role)}</figcaption>
+        </figure>`).join('')}
+      </div>
+    </section>` : ''}
+
+    <div class="cta-band">
+      <h3>Have a ${esc(s.navLabel.toLowerCase())} project or role in mind?</h3>
+      <a href="#/contact" class="btn">Start the conversation</a>
+    </div>
+  </div>`;
+}
+
+function renderContact(){
+  return `
+  <div class="wrap">
+    <section class="contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h1>Let's build something that works.</h1>
+        <p class="bio" style="margin-top:16px;color:var(--ink-soft)">I'm open to product engineering, web development and technical operations roles, and to freelance projects. Email is the fastest way to reach me.</p>
+        <div class="contact-list">
+          <a href="mailto:${esc(CONTENT.email)}">Email <span>${esc(CONTENT.email)}</span></a>
+          ${CONTENT.socials.map(s => `<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)} <span>${esc(s.handle)}</span></a>`).join('')}
+          ${CONTENT.cvUrl ? `<a href="${esc(CONTENT.cvUrl)}" download>CV <span>Download PDF</span></a>` : ''}
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return sendMessage(event)">
+        <div><label for="cf-name">Your name</label><input id="cf-name" type="text" autocomplete="name" required></div>
+        <div><label for="cf-email">Your email</label><input id="cf-email" type="email" autocomplete="email" required></div>
+        <div><label for="cf-msg">What can I help with?</label><textarea id="cf-msg" required></textarea></div>
+        <button type="submit" class="btn" style="align-self:flex-start">Write the email</button>
+        <p class="form-note">This opens your email app with the message filled in, ready to send.</p>
+      </form>
+    </section>
+  </div>`;
+}
+
+function renderNotFound(){
+  return `<div class="wrap"><section class="sec"><span class="eyebrow">Page not found</span><h1 style="margin-top:14px">That page doesn't exist.</h1><p class="bio" style="margin-top:14px"><a href="#/">Go to the homepage</a></p></section></div>`;
+}
+
+function sendMessage(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg = document.getElementById('cf-msg').value.trim();
+  const subject = encodeURIComponent(`Enquiry from ${name}`);
+  const body = encodeURIComponent(`${msg}\n\n${name} (${email})`);
+  window.location.href = `mailto:${CONTENT.email}?subject=${subject}&body=${body}`;
+  return false;
+}
+
+function route(){
+  const hash = location.hash.replace(/^#/, '') || '/';
+  let html, title = CONTENT.name + ' | AI-First Product Engineer';
+  if (hash === '/') html = renderHome();
+  else if (hash.startsWith('/work/')) { const id = hash.split('/work/')[1]; html = renderService(id); const s = CONTENT.services.find(x => x.id === id); if (s) title = s.cardTitle + ' | ' + CONTENT.shortName; }
+  else if (hash.startsWith('/service/')) { location.replace('#/work/' + hash.split('/service/')[1]); return; }
+  else if (hash === '/contact') { html = renderContact(); title = 'Contact | ' + CONTENT.shortName; }
+  else html = renderNotFound();
+  const app = document.getElementById('app');
+  app.innerHTML = html;
+  document.title = title;
+  if (!firstLoad) { window.scrollTo(0, 0); app.focus({preventScroll:true}); }
+  firstLoad = false;
+  navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu';
+  document.querySelectorAll('nav.links a').forEach(a => a.classList.toggle('active', a.getAttribute('data-route') === hash));
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
