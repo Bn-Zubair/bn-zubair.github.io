@@ -338,9 +338,9 @@ const CONTENT = {
   // Short, checkable facts under the hero
   proof: [
     ["5", "production releases in 10 days on a live journal platform"],
-    ["12", "defects caught on a production replica before users saw them"],
+    ["18", "days to take Arena, a live event platform, from blank repository to production"],
+    ["280", "end-to-end checks run before every Arena release"],
     ["38", "smart meters back online with the EKEDC field team"],
-    ["2", "publications in 2026: a book chapter and a journal article"]
   ],
 
   featured: {
@@ -364,7 +364,7 @@ const CONTENT = {
 
   experience: [
     { when: "Oct 2025 to now", title: "Associate AI-First Product Engineer", org: "Digimpact Africa", now: true,
-      text: "Engineer and deploy full-stack web solutions (PHP/WordPress, OJS, JavaScript, GitHub, Vercel), owning requirements, architecture, code review, QA and production debugging." },
+      text: "Engineer and deploy full-stack web solutions (React, TypeScript, PHP, WordPress, OJS, MariaDB/Postgres, GitHub Actions, Vercel), owning requirements, architecture, code review, QA and production debugging." },
     { when: "2025 to Oct 2026", title: "NYSC Intern, Meter Acquisition, Testing and Communication", org: "Eko Electricity Distribution Company (EKEDC)",
       text: "Processed around 70 meter and vending tickets a week, provisioned Key Customer Group meters, and troubleshot smart-meter communication through to the Head-End System." },
     { when: "2025 to now", title: "IT Officer", org: "Fushaa Arabic Academy", now: true,
@@ -381,9 +381,9 @@ const CONTENT = {
     {
       id: "web", medium: "web", navLabel: "Web platforms",
       cardTitle: "Web platforms",
-      tagline: "Custom WordPress and OJS builds that teams can run themselves",
-      writeup: "I take a site from requirements to a live, maintainable platform: custom themes and plugins, forms and workflows, deployment, and the troubleshooting after launch. The aim is always a site its owners can update without me.",
-      offerings: ["Custom WordPress themes and plugins", "Open Journal Systems (OJS)", "Forms and workflows", "Deployment and production debugging", "Handover and documentation"],
+      tagline: "React apps and custom WordPress and OJS builds that teams can run themselves",
+      writeup: "I take a product from requirements to a live, maintainable platform: React and TypeScript apps, PHP and serverless APIs, custom themes and plugins, forms and workflows, deployment, and the troubleshooting after launch. The aim is always a site its owners can update without me.",
+      offerings: ["React and TypeScript apps", "PHP and serverless APIs", "Custom WordPress themes and plugins", "Open Journal Systems (OJS)", "Forms and workflows", "Deployment and production debugging", "Handover and documentation"],
       process: [
         ["Pin down the requirements", "Write down what the site must do and decide the open questions with the client before building."],
         ["Choose the architecture", "Extend the platform rather than fork it, so updates stay safe."],
@@ -391,19 +391,23 @@ const CONTENT = {
         ["Verify before release", "Test real user flows on a copy of production, then ship a reversible release."]
       ],
       work: [
-        { image: "images/ijsse.png", glyph: "IJ", title: "IJSSE journal platform", org: "International Journal of Signals, Systems and Energy", status: "Live", url: "https://intjsse.com",
+        { image: "images/ijsse.png?v=2", glyph: "IJ", title: "IJSSE journal platform", org: "International Journal of Signals, Systems and Energy", status: "Live", url: "https://intjsse.com",
           blurb: "Peer-review journal platform taken from concept and branding to live publishing.",
           points: ["Custom theme, landing page and four OJS plugins", "Double-anonymised review with anonymity safeguards", "Seven real submissions within weeks of launch"],
           tags: ["OJS 3.5", "PHP", "LESS", "JavaScript", "Playwright"] },
-        { image: "images/lydi.png", glyph: "LY", title: "LYDI website and member portal", org: "Lagos Youth Development Institute (volunteer)", status: "Live",
+        { image: "images/arena.png?v=2", glyph: "AR", title: "Arena by LUMEN CR8VE", org: "LUMEN CR8VE LTD, Lagos", status: "Live", url: "https://arena.getcr8ve.com",
+          blurb: "Event-operations and live-gaming platform, taken from a blank repository to production in 18 days.",
+          points: ["One React and TypeScript codebase building four sites: staff, client portal, guest event pages and live games", "Role-based permissions for six user types on two interchangeable backends: PHP and MariaDB, or serverless TypeScript and Postgres", "Server-clocked live quiz engine with no websockets; auditable scoring with approvals and corrections", "280 Playwright checks before every release; same-day fixes from live client events"],
+          tags: ["React", "TypeScript", "PHP", "MariaDB", "Postgres", "Vercel", "GitHub Actions"] },
+        { image: "images/lydi.png?v=2", glyph: "LY", title: "LYDI website and member portal", org: "Lagos Youth Development Institute (volunteer)", status: "Live",
           blurb: "Custom website and member portal requested by the Director-General.",
           points: ["Custom plugin and theme for content, applications, events and grants", "Replaced an Elementor build with native Gutenberg", "Took applications for LYLC 2.0"],
           tags: ["WordPress", "Gutenberg", "PHP", "Custom post types"] },
-        { image: "images/book-launch.png", glyph: "BK", title: "Book-launch website and online store", org: "Confidential client", status: "Delivered",
+        { image: "images/book-launch.png?v=2", glyph: "BK", title: "Book-launch website and online store", org: "Confidential client", status: "Delivered",
           blurb: "Launch site with bespoke review and purchase forms, plus store set-up.",
           points: ["Amazon KDP upload, pricing and Selar listings", "Interim bank-transfer purchase flow, ready to swap for Paystack"],
           tags: ["WordPress", "Amazon KDP", "Selar"] },
-        { image: "images/wp-theme.png", glyph: "WP", title: "Custom WordPress theme", org: "Confidential client", status: "Delivered",
+        { image: "images/wp-theme.png?v=2", glyph: "WP", title: "Custom WordPress theme", org: "Confidential client", status: "Delivered",
           blurb: "Static HTML pages turned into a working custom WordPress theme.",
           points: ["Custom post types and Careers and Contact forms with response storage", "Compatibility fixes after deployment to the live site"],
           tags: ["WordPress", "PHP", "Custom post types"] }
@@ -417,11 +421,11 @@ const CONTENT = {
       writeup: "I build working prototypes that put language models to practical use: classifying reports, scoring confidence, and adapting content to a learner's level. I integrate the APIs, design the logic around them, and test the result like a product.",
       offerings: ["LLM API integration (Gemini, Groq)", "Classification and confidence scoring", "Adaptive assessment logic", "Rapid prototyping", "Vercel and GitHub deployment"],
       work: [
-        { image: "images/relay.png", glyph: "RL", title: "Relay", org: "Andela × Open Society Foundations Peace Tech Innovation Challenge, Sep 2026", status: "Prototype",
+        { image: "images/relay.png?v=2", glyph: "RL", title: "Relay", org: "Andela × Open Society Foundations Peace Tech Innovation Challenge, Sep 2026", status: "Prototype",
           blurb: "Incident-triage proof of concept linking citizen reports to independently verified resolution.",
           points: ["LLM APIs (Gemini, Groq) for automated classification", "Confidence scoring, responder assignment and SLA tracking", "Case map and Trust Receipts; I wrote about 70% of the implementation"],
           tags: ["Gemini", "Groq", "Leaflet", "OpenStreetMap"] },
-        { image: "images/kids-tech.png", glyph: "KT", title: "Kids-Tech Academy assessment app", org: "Digimpact Africa", status: "In integration",
+        { image: "images/kids-tech.png?v=2", glyph: "KT", title: "Kids-Tech Academy assessment app", org: "Digimpact Africa", status: "In integration",
           blurb: "Children's assessment that finds learning gaps and recommends lesson plans.",
           points: ["Difficulty scoring, level-based question selection and grading", "LLM-assisted question generation and validation", "Badges and interactive quiz interface"],
           tags: ["JavaScript", "LLMs", "Vercel", "GitHub"] }
@@ -435,11 +439,11 @@ const CONTENT = {
       writeup: "My engineering background is electrical, and I've applied it in day-to-day operations: provisioning smart-meter communication, troubleshooting faults through to the Head-End System, and keeping learning platforms and their users running.",
       offerings: ["Meter communication provisioning", "Modem and SIM troubleshooting", "Vending-readiness validation", "Ticket triage (Zoho, CAIMS, BuyPower)", "Portal administration and user support"],
       work: [
-        { image: "images/ekedc.png", glyph: "EK", title: "Meter acquisition, testing and communication", org: "EKEDC, NYSC placement", status: "2025 to Oct 2026",
+        { image: "images/ekedc.png?v=2", glyph: "EK", title: "Meter acquisition, testing and communication", org: "EKEDC, NYSC placement", status: "2025 to Oct 2026",
           blurb: "Operations support for smart-meter communication and vending.",
           points: ["Around 70 tickets a week, closed only once customers could vend", "Field team restored 38 non-communicating meters", "Process flowchart for the MATC SOP: 4 domains, about 25 steps, 11 decision points"],
           tags: ["CAIMS", "BuyPower", "HES", "Zoho"] },
-        { image: "images/fushaa.png", glyph: "FA", title: "Learning portal administration", org: "Fushaa Arabic Academy", status: "Ongoing",
+        { image: "images/fushaa.png?v=2", glyph: "FA", title: "Learning portal administration", org: "Fushaa Arabic Academy", status: "Ongoing",
           blurb: "Running the academy's online learning portal for students and staff.",
           points: ["Accounts, access and platform settings", "Liaison with the external portal provider", "Marketing plan and an online-learning proposal for management"],
           tags: ["Portal admin", "Zoom", "Google Meet"] }
