@@ -260,7 +260,7 @@
   .plate.flat{transform:none;max-width:none;justify-self:stretch;}
   .plate.flat dd{font-size:13.5px;line-height:1.45;}
   .cs-banner{margin:48px 0 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#FDFDFB;}
-     .cs-banner img {display:block;width:100%;height:auto;}
+  .cs-banner img {display:block;width:100%;height:auto;}
 
   .cs-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;margin-top:72px;align-items:start;}
   .cs-toc{position:sticky;top:84px;font-size:14px;}
@@ -404,7 +404,8 @@
      fall back to the plain monogram card.
    - Case studies: set caseStudy: "<id>" on a project to link its
      full case study (written in case-studies.js). Projects without
-     one show "Full case study coming soon".
+     one show "Full case study coming soon". To hide that note for a
+     whole area (e.g. IT and metering), set caseStudies: false on it.
    - Reviews: add real client quotes to a service's "reviews".
      The section stays hidden while the list is empty.
    ============================================================ */
@@ -530,7 +531,7 @@ const CONTENT = {
       reviews: []
     },
     {
-      id: "ops", medium: "ops", navLabel: "IT and metering",
+      id: "ops", medium: "ops", navLabel: "IT and metering", caseStudies: false,
       cardTitle: "IT and smart metering",
       tagline: "Meter communication, ticket triage and platform support",
       writeup: "My engineering background is electrical, and I've applied it in day-to-day operations: provisioning smart-meter communication, troubleshooting faults through to the Head-End System, and keeping learning platforms and their users running.",
@@ -679,7 +680,12 @@ function renderHome(){
   </div>`;
 }
 
-function workCard(w){
+function workCard(w, s){
+  const slot = !s || s.caseStudies !== false;
+  const actions = (w.caseStudy && CS[w.caseStudy]
+      ? `<a class="btn btn-sm" href="#/case/${esc(w.caseStudy)}">See full case study</a>`
+      : (slot ? `<span class="soon">Full case study coming soon</span>` : ''))
+    + (w.url ? `<a class="work-link" href="${esc(w.url)}"${ext(w.url)}>Visit the site</a>` : '');
   const live = /live/i.test(w.status || '');
   return `
   <article class="work-card">
@@ -691,12 +697,7 @@ function workCard(w){
       ${w.org ? `<div class="org">${esc(w.org)}</div>` : ''}
       <p>${esc(w.blurb)}</p>
       ${w.points ? `<ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-      <div class="work-actions">
-        ${w.caseStudy && CS[w.caseStudy]
-          ? `<a class="btn btn-sm" href="#/case/${esc(w.caseStudy)}">See full case study</a>`
-          : `<span class="soon">Full case study coming soon</span>`}
-        ${w.url ? `<a class="work-link" href="${esc(w.url)}"${ext(w.url)}>Visit the site</a>` : ''}
-      </div>
+      ${actions ? `<div class="work-actions">${actions}</div>` : ''}
       ${w.tags && !w.image ? `<div class="tags">${w.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     </div>
   </article>`;
@@ -724,7 +725,7 @@ function renderService(id){
     ${s.work ? `
     <section class="sec-tight">
       <span class="eyebrow">Selected work</span>
-      <div class="showcase-grid">${s.work.map(workCard).join('')}</div>
+      <div class="showcase-grid">${s.work.map(w => workCard(w, s)).join('')}</div>
     </section>` : ''}
 
     ${s.publications ? `
