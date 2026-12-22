@@ -15,6 +15,7 @@
      { layers: [["Name", "What it is", "custom"|"stock"], ...] }
      { flow: { top: [...], middle: "...", bottom: [[title, text], ...] } }
      { note: "A highlighted takeaway." }
+     { pipeline: ["Stage 1", "Stage 2", ...] }               status chain
    ============================================================ */
 const CASE_STUDIES = {
 
@@ -201,7 +202,7 @@ const CASE_STUDIES = {
         ] }
       ] },
       { id: "role", heading: "My role", blocks: [
-        { p: "I owned the product end to end. AI coding agents carried much of the implementation under my direction; the architecture, the trade-offs, the verification and the client relationship were mine." },
+        { p: "I owned the product end to end and engineered it with AI-accelerated development workflows. The architecture, the trade-offs, the verification and the client relationship were mine." },
         { table: { cols: ["Area", "What I owned"], rows: [
           ["Product", "Turned the founder's requests into requirements, and pushed back when a request conflicted with an earlier decision or the data model"],
           ["System design", "The data model, role and permission rules, the game state machine, the two-backend architecture and the deploy pipeline"],
@@ -256,11 +257,11 @@ const CASE_STUDIES = {
         ] } }
       ] },
       { id: "delivery", heading: "How I delivered", blocks: [
-        { p: "I ran an AI-accelerated workflow where the agents built and I decided and verified. Each request went through the same loop, often several times a day during live events." },
+        { p: "I ran an AI-accelerated workflow in which every decision and every verification was mine. Each request went through the same loop, often several times a day during live events." },
         { steps: [
           ["Understand the ask.", "Restate the request against the current model and catch conflicts early. When the founder said scoring and the agenda were \"still mixed\", I traced it to the data model rather than patching the screen."],
           ["Decide the shape.", "Choose where the change lives (UI, shared logic or both servers), what it must never break, and the edge cases: legacy data, other roles, mid-game changes."],
-          ["Implement with agents.", "AI coding agents write the change across the React app and both servers, working to the rules and naming I set."],
+          ["Implement.", "I build the change across the React app and both servers with AI coding agents, to the rules and naming I set."],
           ["Verify.", "Type checks and lint, new end-to-end checks for the change, then every suite on the test build, PHP + MariaDB and Vercel + Postgres. Nothing ships on a partial pass."],
           ["Package and document.", "Only the changed files, with a commit message covering what changed, why, the checks run and their results. GitHub Actions deploys it."],
           ["Close the loop.", "Confirm the fix with the client on the live site, and note what the next event needs."]
@@ -313,6 +314,202 @@ const CASE_STUDIES = {
       ] }
     ],
     skills: ["End-to-end delivery", "System design", "Role-based permissions", "Real-time game engine", "React and TypeScript", "PHP and SQL", "Serverless TypeScript", "Playwright QA", "Auditable data design", "CI/CD with GitHub Actions", "Client leadership"]
+  },
+
+  relay: {
+    service: "ai",
+    title: "Relay",
+    headline: "Signal-to-resolution infrastructure for civic reports, demo built in four days",
+    lede: "Relay was a two-person entry to the Andela × Open Society Foundations \"Information You Can Trust\" Peace Tech Innovation Challenge in September 2026. A citizen reports a threat, dispute or service failure by WhatsApp text or voice note. Relay classifies the report, scores confidence, assigns a named responsible actor who accepts an SLA, and tracks the case until someone other than that actor independently verifies the resolution. The citizen gets a Trust Receipt: proof that their report entered an accountable process. I engineered about 70% of the build with AI-accelerated development workflows. Relay wasn't selected, and this records what we built and what it showed.",
+    image: "images/relay.png?v=2",
+    facts: [
+      ["Challenge", "Andela × Open Society Foundations Peace Tech Innovation Challenge"],
+      ["Team", "Two: my team lead (the Andela member, who submitted) and me"],
+      ["My role", "Research and product scoping; engineered most internal features and the external integration layer"],
+      ["Stack", "Groq (Llama 3.3 70B, Whisper Large V3), WhatsApp Cloud API, Leaflet, OpenStreetMap"],
+      ["Timeline", "September 2026"],
+      ["Status", "Prototype, not selected"]
+    ],
+    stats: [
+      ["4", "days to build the working demo"],
+      ["~70%", "of the build engineered by me"],
+      ["8", "case statuses from signal to independent verification"],
+      ["3", "demo cases across safety, stability and transparency"]
+    ],
+    sections: [
+      { id: "problem", heading: "The problem", blocks: [
+        { p: "African civic tech is strong at capturing a report and putting it on a map. Ushahidi, BudgIT, U-Report, DUBAWA and Namola all do this well. Almost none close the loop: a verified report goes in and then sits, with no institutional actor obliged to act, no proof of what happened next, and no way for the reporter to know whether anything changed." },
+        { note: "Every research pass returned the same gap in different words: no end-to-end pipeline from signal to resolution." }
+      ] },
+      { id: "team", heading: "The team and my part", blocks: [
+        { p: "I'm not an Andela member, so the entry went in under my team lead, who is. We researched separately and arrived at Relay together. The repository was later transferred to him." },
+        { table: { cols: ["Area", "Who", "What it involved"], rows: [
+          ["Research", "Both of us", "I ran independent research passes with Perplexity, Gemini, ChatGPT and Claude; he ran his own. Both pointed to the same gap"],
+          ["Build spec", "Me, reviewed by him", "I drafted the build brief; he overhauled it in review and added features"],
+          ["Internal features", "Me", "Designed and engineered intake, transcription, classification, confidence scoring, assignment and SLA tracking, the case feed and map, the Trust Receipt and the demo cases"],
+          ["External integration", "His design, my engineering", "The API features showing how government agencies and other organisations could plug into Relay. Many of the sharpest ideas in the product came from his part"],
+          ["Demo video", "Both of us", "Produced with Jules"]
+        ] } },
+        { p: "I ran the build as an AI-accelerated workflow. Claude was my thinking partner for product scoping and design, and Google's Jules was the coding agent, working against my build brief and a day-by-day set of GitHub issues. I owned the scope, the system design, the review of every change and the testing of each demo path." }
+      ] },
+      { id: "concept", heading: "How we chose the concept", blocks: [
+        { list: [
+          ["A deliberate pause.", "The first idea was TrustLine, a civic fact-checking tool. Rather than commit, we researched first."],
+          ["A shortlist, discarded.", "CommuniLink, FarmPeace, SafeVoice and TrustLine were all dropped."],
+          ["A layer, not another app.", "Relay sits underneath existing civic tech instead of competing with it, and it spans all three challenge tracks, with Safety, Reporting & Protection as the primary one."],
+          ["Within the rules.", "The challenge asked entrants not to use AI to generate the idea. The concept came from human-directed research, and the submission said so."]
+        ] }
+      ] },
+      { id: "product", heading: "The product", blocks: [
+        { p: "The core of Relay is its status model. A resolution claimed by the responsible actor isn't accepted on faith: someone else has to confirm it." },
+        { pipeline: ["Signal", "Corroborating", "Verified", "Assigned", "Accepted", "In Progress", "Claimed Resolved", "Independently Verified"] },
+        { table: { cols: ["Feature", "How it worked in the proof of concept"], rows: [
+          ["Intake", "WhatsApp Cloud API test number for text and voice notes, plus a web chat fallback"],
+          ["Transcription", "Whisper Large V3, hosted on Groq"],
+          ["Classification", "Llama 3.3 70B on Groq: type, severity, urgency and which class of actor owns it"],
+          ["Confidence score (0 to 100)", "A weighted heuristic: corroborating reports, geographic consistency, media evidence, absence of contradictions"],
+          ["Responsibility assignment", "Named demo actors with a simulated SLA acceptance"],
+          ["Case feed and map", "Leaflet and OpenStreetMap, with pins that reflect each case's status"],
+          ["Trust Receipt", "Case ID, status, evidence, responsible actor, SLA, time to acknowledgement, action taken, how the resolution was confirmed, and what happens next"],
+          ["External integration", "API features showing how agencies and organisations would receive cases and report back"]
+        ] } },
+        { p: "The demo ran three cases chosen to show the routing working across categories:" },
+        { steps: [
+          ["Deep path (safety).", "Armed men gathering near Agege market, reported in English and corroborated in Pidgin. Classified high severity and urgency with a 30-minute SLA, it runs all the way to Independently Verified, confirmed by a third community member 20 minutes later."],
+          ["Shallow path (stability).", "A stall dispute at Mile 12 market, routed to a volunteer mediator and shown through Accepted."],
+          ["Shallow path (transparency).", "A broken borehole at Ijegun primary school, routed to an institutional work order and shown through Assigned."]
+        ] }
+      ] },
+      { id: "decisions", heading: "Key decisions and trade-offs", blocks: [
+        { table: { cols: ["Decision", "Trade-off accepted"], rows: [
+          ["A resolution layer instead of another reporting app", "Harder to demo, but far more distinctive"],
+          ["One deep path, two shallow ones", "Two cases visibly stop early, in exchange for one fully proven end-to-end story"],
+          ["A heuristic confidence score, not an ML model", "Shows multi-source verification without claiming a production trust engine"],
+          ["Simulated responders and SLAs", "No real agency integration, which couldn't be built honestly in days"],
+          ["One AI provider (Groq) for classification and transcription", "Less redundancy, but one dependency and a faster build"],
+          ["WhatsApp test number plus a web fallback", "A real channel, with a safety net if WhatsApp setup stalled"],
+          ["No accounts or sign-in", "Faster, but nothing production-shaped"],
+          ["Crowdfunding, agent networks and full access control left on the roadmap", "Kept the build honest and left time for the video and deck"]
+        ] } },
+        { note: "The brief carried an explicit \"do not build\" list, repeated at the start of each day. In a few days, scope discipline is a feature." }
+      ] },
+      { id: "delivery", heading: "How it was built", blocks: [
+        { p: "The demo was built in four days, through token expiries along the way, with a fifth day for deployment, the demo video and the pitch deck." },
+        { table: { cols: ["Day", "Date", "Focus"], rows: [
+          ["1", "16 Sep", "Scaffold, ingestion, text classification"],
+          ["2", "17 Sep", "Pidgin, voice, confidence scoring, assignment and SLA"],
+          ["3", "18 Sep", "Web interface, map, Trust Receipt, WhatsApp wiring"],
+          ["4", "19 Sep", "Deep path through Independently Verified, polish, README"],
+          ["5", "20 Sep", "Deploy, demo video, pitch deck, summary"]
+        ] } },
+        { list: [
+          ["One brief, one issue per day.", "I broke the build into a written brief and five day-by-day GitHub issues, so the coding agent always had a clear finish line and I had a clear check to run at the end of each day."],
+          ["Runtime AI kept separate from build AI.", "The models inside the product (Llama and Whisper on Groq) were documented separately from the coding agent used in the build, and the submission said which was which."],
+          ["Built to the rubric.", "Uniqueness (the resolution-layer idea), scale across regions (a language-agnostic classification prompt, with French, Arabic and Portuguese on the roadmap), visible use of AI coding tools, and presentation (repository, video, deck and summary)."],
+          ["Built to the constraints.", "Voice-first intake as a literacy accommodation, low bandwidth, privacy, multilingual access and local relevance."]
+        ] }
+      ] },
+      { id: "reflections", heading: "Outcome and reflections", blocks: [
+        { p: "Relay wasn't selected, and there was no judge feedback, so I won't guess at the reasons. It was still a worthwhile build." },
+        { list: [
+          ["What worked.", "The idea held up across independent research, and the Trust Receipt and the independent-verification step turned an abstract thesis into something a judge could see in one demo."],
+          ["A real tension.", "Relay's moat is the response network: institutional relationships and verified case history. A proof of concept can only simulate that, so the most convincing parts of the pitch were the ones that couldn't be built in the time."],
+          ["What carries over.", "The status model, the Trust Receipt, and the brief-plus-daily-issues workflow for directing a coding agent all transfer to the next build."]
+        ] }
+      ] }
+    ],
+    skills: ["Market research", "Product scoping", "LLM integration", "Speech-to-text", "WhatsApp Cloud API", "Confidence scoring", "Mapping (Leaflet)", "AI-accelerated development", "Rapid prototyping", "Pitching"]
+  },
+
+  lydi: {
+    service: "web",
+    title: "LYDI website and member portal",
+    headline: "A website and member portal a volunteer organisation can run without a developer",
+    lede: "The Lagos Youth Development Institute (LYDI), an official youth leadership organisation under NYCN Lagos, needed more than a brochure site: a public website plus a member portal for applications, events, notifications, grants and newsletters, run by volunteers rather than developers. I rebuilt it as a custom WordPress plugin and theme on the native block editor. The site is live, applications for the LYLC 2.0 cohort came in through it, and the conference went ahead successfully.",
+    image: "images/lydi.png?v=2",
+    facts: [
+      ["Client", "Lagos Youth Development Institute (LYDI), under NYCN Lagos"],
+      ["My role", "Volunteer AI-First Product Engineer: architecture, build, independent review, QA, handover"],
+      ["Stack", "WordPress (block editor), PHP, custom plugin and theme, custom database tables, WP-CLI, HTML email"],
+      ["Built on", "Local by Flywheel, with AI-accelerated build and review sessions"],
+      ["Status", "Live, running LYDI's applications and events"]
+    ],
+    stats: [
+      ["6", "reviewed phases to build the member portal"],
+      ["5", "bugs caught by independent review before they shipped"],
+      ["0", "page-builder dependencies after replacing Elementor"],
+      ["LYLC 2.0", "cohort applications taken through the site"]
+    ],
+    sections: [
+      { id: "challenge", heading: "The challenge", blocks: [
+        { p: "LYDI's site had to do real work: take applications, run events, send notifications, manage grants and newsletters, and give members a portal. The people running it are volunteers and admins, not developers." },
+        { list: [
+          ["Editable without code.", "Admins and volunteers had to update pages, events and settings from the dashboard."],
+          ["Built to survive handovers.", "Leadership changes with each cohort, so nothing about the organisation could be hard-coded into pages."],
+          ["Reliable forms.", "Applications decide who joins a cohort, so a form that silently fails is not an option."]
+        ] }
+      ] },
+      { id: "role", heading: "My role and how I worked", blocks: [
+        { p: "I owned the product from architecture to handover, and engineered it with AI-accelerated development workflows. I set the structure, made the trade-offs, defined what \"done\" meant, and verified every change before it counted." },
+        { p: "The workflow had two separate roles that I coordinated. A build session implemented each feature to my specification and delivered it as a zip. A separate review session then verified it: extracting the files, linting all the PHP, tracing high-risk code paths, cross-checking field names between plugin and theme, and confirming the wiring across all four plugin lifecycle paths (load, run, activation and deactivation). The build tool changed over the project, from the agentic coding tool Antigravity in the early phases to Claude later, and the verification loop worked the same way with either." },
+        { p: "Whenever a session reached its context limit, I wrote a handoff and exported an updated zip snapshot, so the next session picked up without losing decisions. Where automated browser tooling proved unreliable, I tested in the browser by hand." }
+      ] },
+      { id: "architecture", heading: "Architecture", blocks: [
+        { p: "I split the build into two parts, so logic and presentation can change independently and no third-party page builder sits in between." },
+        { layers: [
+          ["lydi-native theme", "Clean, block-compatible theme for presentation, with no page-builder dependency", "custom"],
+          ["lydi-core plugin", "Content types, forms and a field builder, a page provisioner, portal logic, newsletters, diagnostics and all database tables", "custom"],
+          ["WordPress core", "Block editor, users and admin, untouched", "stock"]
+        ] },
+        { p: "The member portal was built in six phases, each ending with a review checkpoint before the next began:" },
+        { pipeline: ["Roles and permissions", "Submission engine", "Notifications", "Grants", "Bulk import", "Front end"] }
+      ] },
+      { id: "decisions", heading: "Key decisions and trade-offs", blocks: [
+        { table: { cols: ["Decision", "What I chose", "What it gained, and what it cost"], rows: [
+          ["Page builder", "Dropped Elementor for native block pages, seeded directly into each page by a provisioner", "A whole category of instability disappeared, with no third-party builder to maintain. It cost a rework mid-project and some drag-and-drop freedom for admins"],
+          ["New pages", "A provisioner that creates real pages with full layouts, never blank canvases", "Admins start from something finished, at the cost of more engineering up front"],
+          ["Form security", "One shared security token (nonce) for every front-end form instead of one per form", "A token mismatch had been breaking Career applications; this removed that whole class of bug"],
+          ["Event status", "Worked out from start and end dates, not stored as a field", "Upcoming, ongoing and past can never go stale or contradict the dates"],
+          ["Organisation facts", "Cohort number, founders, directors and contact details in one settings screen", "A leadership handover becomes a settings update, not a code change"],
+          ["Dynamic content", "Delivered through shortcodes, never raw HTML injected into pages", "Content stays separate from logic and is safe for admins to edit"],
+          ["Builder fields", "Every field in every repeater and builder independently editable", "More design work, but it is what makes the system usable by volunteers"]
+        ] } }
+      ] },
+      { id: "verification", heading: "Independent verification", blocks: [
+        { p: "The review loop caught real bugs that the build session had missed:" },
+        { list: [
+          ["A token mismatch on the Career form", "that stopped applications going through."],
+          ["A missing backfill", "in one branch of the content-override logic."],
+          ["Table creation on activation", "that bypassed the migration safety checks."],
+          ["A routing rule", "that blocked multi-segment portal addresses."],
+          ["Celebration effects", "firing on the wrong success pages."]
+        ] },
+        { note: "\"Fixed and verified\" claims repeatedly failed real testing, so \"done\" came to mean live evidence: screenshots, WP-CLI output or a downloaded CSV." },
+        { list: [
+          ["Check the neighbours.", "Every fix includes a look at the surrounding code, because several bugs turned out to be siblings of the one being fixed."]
+        ] }
+      ] },
+      { id: "experience", heading: "Details people notice", blocks: [
+        { p: "Beyond the core, I added touches that make the site feel cared for: a reading-progress bar, back-to-top and WhatsApp share buttons, custom pages for not-found, empty search results and maintenance, confetti when a cohort application succeeds, a tab title that changes when you look away, and a hidden easter egg that shows leadership quotes from a live source with a local fallback." },
+        { p: "The same design language carries into email. I built HTML templates modelled on LYDI's branded design system, starting with a partner invitation to the Global Digital Economy Summit (GDES) 2026, so communications match the website." }
+      ] },
+      { id: "outcome", heading: "Outcome", blocks: [
+        { list: [
+          ["Live.", "Home, About, Programmes, Apply, Events (hub, upcoming, past and single event pages), Contact and Privacy Policy."],
+          ["Used for real.", "Applications for the LYLC 2.0 cohort came in through the website, and the conference went ahead successfully."],
+          ["Portal complete.", "All six phases of the member portal were built and reviewed."]
+        ] },
+        { p: "What remains is content, not code: the media and PR teams are reviewing and editing pages, and the secretariat is adding fellows' profiles, all from the dashboard, which is exactly what the system was built for." }
+      ] },
+      { id: "lessons", heading: "Lessons", blocks: [
+        { note: "Simplifying the architecture did more than patching. Removing Elementor and unifying the form token each eliminated a whole class of bugs." },
+        { list: [
+          ["Independent review pays for itself.", "Separating building from verifying caught bugs every cycle."],
+          ["Design for the handover.", "Keeping organisational facts in settings and content in the editor is what lets volunteers own the site."]
+        ] }
+      ] }
+    ],
+    skills: ["WordPress plugin and theme development", "PHP", "Block editor (Gutenberg)", "Custom database tables", "Form security", "System design for handover", "Independent code review", "QA with live evidence", "HTML email", "AI-accelerated development"]
   }
 
 };

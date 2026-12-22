@@ -260,7 +260,6 @@
   .plate.flat{transform:none;max-width:none;justify-self:stretch;}
   .plate.flat dd{font-size:13.5px;line-height:1.45;}
   .cs-banner{margin:48px 0 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#FDFDFB;}
-     .cs-banner img {display:block;width:100%;height:auto;}
 
   .cs-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;margin-top:72px;align-items:start;}
   .cs-toc{position:sticky;top:84px;font-size:14px;}
@@ -298,6 +297,11 @@
   .layer.stock{background:var(--paper-dim);color:var(--ink);border:1px dashed #c9c5b9;}
   .layer.stock span{color:var(--ink-soft);} .layer.stock em{color:var(--ink-soft);}
 
+  .cs-pipeline{list-style:none;margin:8px 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px 0;}
+  .cs-pipeline li{position:relative;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);margin-right:30px;}
+  .cs-pipeline li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:2px;background:var(--ink);}
+  .cs-pipeline li:not(:last-child)::before{content:"";position:absolute;right:-25px;top:calc(50% - 4px);border:5px solid transparent;border-left:6px solid var(--ink);border-right:0;}
+  .cs-pipeline li.end{background:var(--accent-2);border-color:var(--accent-2);color:var(--paper);margin-right:0;}
   .cs-flow{margin:8px 0 24px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-dim);}
   .flow-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
   .flow-row.two{grid-template-columns:1fr 1fr;}
@@ -384,7 +388,7 @@
   </div>
 </footer>
 
-<script src="case-studies.js?v=1"></script>
+<script src="case-studies.js?v=3"></script>
 <script>
 /* ============================================================
    EDIT YOUR CONTENT HERE
@@ -491,9 +495,9 @@ const CONTENT = {
           blurb: "Event-operations and live-gaming platform, taken from a blank repository to production in 18 days.",
           points: ["One React and TypeScript codebase building four sites: staff, client portal, guest event pages and live games", "Role-based permissions for six user types on two interchangeable backends: PHP and MariaDB, or serverless TypeScript and Postgres", "Server-clocked live quiz engine with no websockets; auditable scoring with approvals and corrections", "280 Playwright checks before every release; same-day fixes from live client events"],
           tags: ["React", "TypeScript", "PHP", "MariaDB", "Postgres", "Vercel", "GitHub Actions"] },
-        { image: "images/lydi.png?v=2", glyph: "LY", title: "LYDI website and member portal", org: "Lagos Youth Development Institute (volunteer)", status: "Live",
+        { caseStudy: "lydi", image: "images/lydi.png?v=2", glyph: "LY", title: "LYDI website and member portal", org: "Lagos Youth Development Institute (volunteer)", status: "Live",
           blurb: "Custom website and member portal requested by the Director-General.",
-          points: ["Custom plugin and theme for content, applications, events and grants", "Replaced an Elementor build with native Gutenberg", "Took applications for LYLC 2.0"],
+          points: ["Custom plugin and theme for content, applications, events and grants", "Replaced an Elementor build with native Gutenberg", "Took the LYLC 2.0 cohort applications"],
           tags: ["WordPress", "Gutenberg", "PHP", "Custom post types"] },
         { image: "images/book-launch.png?v=2", glyph: "BK", title: "Book-launch website and online store", org: "Confidential client", status: "Delivered",
           blurb: "Launch site with bespoke review and purchase forms, plus store set-up.",
@@ -513,7 +517,7 @@ const CONTENT = {
       writeup: "I build working prototypes that put language models to practical use: classifying reports, scoring confidence, and adapting content to a learner's level. I integrate the APIs, design the logic around them, and test the result like a product.",
       offerings: ["LLM API integration (Gemini, Groq)", "Classification and confidence scoring", "Adaptive assessment logic", "Rapid prototyping", "Vercel and GitHub deployment"],
       work: [
-        { image: "images/relay.png?v=2", glyph: "RL", title: "Relay", org: "Andela × Open Society Foundations Peace Tech Innovation Challenge, Sep 2026", status: "Prototype",
+        { caseStudy: "relay", image: "images/relay.png?v=2", glyph: "RL", title: "Relay", org: "Andela × Open Society Foundations Peace Tech Innovation Challenge, Sep 2026", status: "Prototype",
           blurb: "Incident-triage proof of concept linking citizen reports to independently verified resolution.",
           points: ["LLM APIs (Gemini, Groq) for automated classification", "Confidence scoring, responder assignment and SLA tracking", "Case map and Trust Receipts; I wrote about 70% of the implementation"],
           tags: ["Gemini", "Groq", "Leaflet", "OpenStreetMap"] },
@@ -764,6 +768,7 @@ function csBlock(b){
       <thead><tr>${b.table.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
       <tbody>${b.table.rows.map(r => `<tr>${r.map((c,i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
+  if (b.pipeline) return `<ol class="cs-pipeline" aria-label="Case status flow">${b.pipeline.map((t,i,arr) => `<li class="${i === arr.length - 1 ? 'end' : ''}">${esc(t)}</li>`).join('')}</ol>`;
   if (b.layers) return `<div class="cs-layers" aria-label="System layers, top to bottom">${b.layers.map(([n,t,k]) =>
       `<div class="layer ${k === 'stock' ? 'stock' : ''}"><b>${esc(n)}</b><span>${esc(t)}</span><em>${k === 'stock' ? 'Unchanged' : 'Custom'}</em></div>`).join('')}</div>`;
   if (b.flow) return `<div class="cs-flow" aria-label="Architecture diagram">
@@ -783,7 +788,7 @@ function renderCase(id){
   return `
   <div class="wrap">
     <section class="cs-hero">
-      <a href="#/work/${esc(c.service)}" class="back-link">Back to ${esc(svc ? svc.navLabel.toLowerCase() : 'work')}</a>
+      <a href="#/work/${esc(c.service)}" class="back-link">Back to ${esc(svc ? svc.navLabel : 'work')}</a>
       <div><span class="eyebrow">Case study: ${esc(c.title)}</span></div>
       <div class="cs-top">
         <div>
