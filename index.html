@@ -31,6 +31,10 @@
         https://bn-zubair.github.io/
      Optional: add photo.jpg and cv.pdf to the same repository and
      set photoUrl: "photo.jpg" and cvUrl: "cv.pdf" below.
+
+     CASE STUDIES
+     Full case-study pages live in case-studies.js (upload it next
+     to this file). Instructions for adding one are at its top.
      ============================================================ -->
 
 <style>
@@ -242,6 +246,88 @@
   .footer-inner a{text-decoration:none;}
   .footer-inner a:hover{color:var(--accent);}
 
+  /* ---------- CASE STUDY PAGE ---------- */
+  .btn-sm{font-size:13.5px;padding:8px 14px;}
+  .btn.ghost-dark{background:transparent;color:var(--paper) !important;border-color:#4a4d6b;}
+  .btn.ghost-dark:hover{background:var(--paper);color:var(--ink) !important;border-color:var(--paper);}
+  .work-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:6px;}
+  .soon{font-family:var(--ff-mono);font-size:12.5px;color:var(--ink-soft);padding:7px 12px;border:1px dashed var(--line);border-radius:999px;}
+
+  .cs-hero{padding:48px 0 32px;}
+  .cs-top{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start;margin-top:16px;}
+  .cs-top h1{font-size:clamp(32px,4.6vw,52px);line-height:1.04;}
+  .cs-lede{margin:18px 0 0;font-size:17.5px;color:var(--ink-soft);max-width:62ch;}
+  .plate.flat{transform:none;max-width:none;justify-self:stretch;}
+  .plate.flat dd{font-size:13.5px;line-height:1.45;}
+  .cs-banner{margin:32px auto 0;max-width:860px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#FDFDFB;}
+
+  .cs-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;margin-top:56px;align-items:start;}
+  .cs-toc{position:sticky;top:84px;font-size:14px;}
+  .cs-toc p{margin:0 0 10px;font-family:var(--ff-mono);font-size:12.5px;color:var(--ink-soft);}
+  .cs-toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);}
+  .cs-toc a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-soft);}
+  .cs-toc a:hover{color:var(--ink);border-left-color:var(--accent);}
+
+  .cs-article section{padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--line);scroll-margin-top:84px;}
+  .cs-article section:last-child{border-bottom:none;margin-bottom:0;}
+  .cs-article section:focus{outline:none;}
+  .cs-article h2{font-size:clamp(24px,2.8vw,30px);margin-bottom:16px;}
+  .cs-article p{font-size:16.5px;line-height:1.65;margin:0 0 16px;max-width:68ch;}
+  .cs-list{margin:0 0 16px;padding-left:20px;max-width:70ch;}
+  .cs-list li{margin:9px 0;font-size:16px;line-height:1.6;}
+  .cs-list b,.cs-steps b{font-weight:600;color:var(--ink);}
+  .cs-steps{list-style:none;counter-reset:cs;margin:8px 0 20px;padding:0;max-width:70ch;}
+  .cs-steps li{counter-increment:cs;position:relative;padding:0 0 18px 46px;font-size:16px;line-height:1.6;}
+  .cs-steps li::before{content:counter(cs);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--ff-mono);font-size:13px;}
+  .cs-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line);}
+  .cs-note{font-family:var(--ff-display);font-size:clamp(19px,2.2vw,23px) !important;line-height:1.35 !important;font-weight:600;border-left:4px solid var(--accent);padding:4px 0 4px 20px;margin:4px 0 20px !important;}
+
+  .cs-table{overflow-x:auto;margin:6px 0 22px;border:1px solid var(--line);border-radius:var(--radius);}
+  .cs-table table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;min-width:640px;}
+  .cs-table thead th{text-align:left;font-family:var(--ff-mono);font-weight:500;font-size:12.5px;color:var(--ink-soft);background:var(--paper-dim);padding:12px 16px;border-bottom:1px solid var(--line);}
+  .cs-table tbody th,.cs-table td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line);}
+  .cs-table tbody tr:last-child > *{border-bottom:none;}
+  .cs-table tbody th{font-weight:600;width:22%;}
+  .cs-table td{color:var(--ink-soft);}
+
+  .cs-layers{display:grid;gap:8px;margin:8px 0 24px;}
+  .layer{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;background:var(--ink);color:var(--paper);}
+  .layer span{font-size:14.5px;color:#c9cbe0;}
+  .layer em{font-style:normal;font-family:var(--ff-mono);font-size:12px;color:#7fe0bf;}
+  .layer.stock{background:var(--paper-dim);color:var(--ink);border:1px dashed #c9c5b9;}
+  .layer.stock span{color:var(--ink-soft);} .layer.stock em{color:var(--ink-soft);}
+
+  .cs-flow{margin:8px 0 24px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-dim);}
+  .flow-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .flow-row.two{grid-template-columns:1fr 1fr;}
+  .cs-flow .node{background:var(--paper);border:1px solid var(--ink);border-radius:10px;padding:12px;text-align:center;font-weight:600;font-size:14px;}
+  .cs-flow .node.api{background:var(--ink);color:var(--paper);}
+  .cs-flow .node.backend{text-align:left;display:flex;flex-direction:column;gap:4px;}
+  .cs-flow .node.backend span{font-weight:400;font-size:13.5px;color:var(--ink-soft);}
+  .flow-link{height:26px;width:2px;background:var(--ink);margin:0 auto;}
+  .flow-link.split{width:50%;height:26px;background:none;border:2px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0;position:relative;margin-top:26px;}
+  .flow-link.split::before{content:"";position:absolute;left:50%;top:-28px;height:26px;width:2px;background:var(--ink);}
+
+  .cs-next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:22px 26px;border:1px solid var(--ink);border-radius:var(--radius);text-decoration:none;}
+  .cs-next span{font-family:var(--ff-mono);font-size:13px;color:var(--ink-soft);}
+  .cs-next b{font-family:var(--ff-display);font-size:clamp(20px,2.4vw,26px);}
+  .cs-next:hover{background:var(--ink);color:var(--paper);} .cs-next:hover span{color:#aeb1c9;}
+
+  @media (max-width:900px){
+    .cs-top{grid-template-columns:1fr;gap:32px;}
+    .cs-body{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px;}
+    .cs-toc{display:none;}
+  }
+  @media (max-width:620px){
+    .flow-row{grid-template-columns:1fr 1fr;}
+    .flow-row.two{grid-template-columns:1fr;}
+    .flow-link.split{width:2px;border:none;background:var(--ink);border-radius:0;margin-top:0;}
+    .flow-link.split::before{display:none;}
+    .layer{grid-template-columns:1fr auto;}
+    .layer span{grid-column:1 / -1;grid-row:2;}
+    .cs-article p,.cs-list li,.cs-steps li{font-size:16px;}
+  }
+
   /* one orchestrated entrance: the plate settles into place on first load */
   @keyframes settle{from{opacity:0;transform:rotate(7deg) translateY(18px);}to{opacity:1;transform:rotate(2deg) translateY(0);}}
   .plate.enter{animation:settle .7s cubic-bezier(.2,.8,.2,1) both .15s;}
@@ -297,6 +383,7 @@
   </div>
 </footer>
 
+<script src="case-studies.js?v=1"></script>
 <script>
 /* ============================================================
    EDIT YOUR CONTENT HERE
@@ -309,6 +396,9 @@
    - Project banners: each project's image field points to a file in
      the images folder (e.g. images/ijsse.png). Remove the field to
      fall back to the plain monogram card.
+   - Case studies: set caseStudy: "<id>" on a project to link its
+     full case study (written in case-studies.js). Projects without
+     one show "Full case study coming soon".
    - Reviews: add real client quotes to a service's "reviews".
      The section stays hidden while the list is empty.
    ============================================================ */
@@ -353,6 +443,7 @@ const CONTENT = {
       "Every release tested end to end on a local copy of production with Playwright"
     ],
     url: "https://intjsse.com",
+    caseStudy: "ijsse",
     log: [
       ["13 Dec", "Deputy Editor-in-Chief, 10 reviewers onboarded, role management"],
       ["11 Dec", "Peer-review workflow and anonymity safeguards"],
@@ -391,11 +482,11 @@ const CONTENT = {
         ["Verify before release", "Test real user flows on a copy of production, then ship a reversible release."]
       ],
       work: [
-        { image: "images/ijsse.png?v=2", glyph: "IJ", title: "IJSSE journal platform", org: "International Journal of Signals, Systems and Energy", status: "Live", url: "https://intjsse.com",
+        { caseStudy: "ijsse", image: "images/ijsse.png?v=2", glyph: "IJ", title: "IJSSE journal platform", org: "International Journal of Signals, Systems and Energy", status: "Live", url: "https://intjsse.com",
           blurb: "Peer-review journal platform taken from concept and branding to live publishing.",
           points: ["Custom theme, landing page and four OJS plugins", "Double-anonymised review with anonymity safeguards", "Seven real submissions within weeks of launch"],
           tags: ["OJS 3.5", "PHP", "LESS", "JavaScript", "Playwright"] },
-        { image: "images/arena.png?v=2", glyph: "AR", title: "Arena by LUMEN CR8VE", org: "LUMEN CR8VE LTD, Lagos", status: "Live", url: "https://arena.getcr8ve.com",
+        { caseStudy: "arena", image: "images/arena.png?v=2", glyph: "AR", title: "Arena by LUMEN CR8VE", org: "LUMEN CR8VE LTD, Lagos", status: "Live", url: "https://arena.getcr8ve.com",
           blurb: "Event-operations and live-gaming platform, taken from a blank repository to production in 18 days.",
           points: ["One React and TypeScript codebase building four sites: staff, client portal, guest event pages and live games", "Role-based permissions for six user types on two interchangeable backends: PHP and MariaDB, or serverless TypeScript and Postgres", "Server-clocked live quiz engine with no websockets; auditable scoring with approvals and corrections", "280 Playwright checks before every release; same-day fixes from live client events"],
           tags: ["React", "TypeScript", "PHP", "MariaDB", "Postgres", "Vercel", "GitHub Actions"] },
@@ -476,6 +567,7 @@ const CONTENT = {
    Site engine (routing and rendering). No need to edit this to
    update your content.
    --------------------------------------------------------------- */
+const CS = (typeof CASE_STUDIES !== 'undefined') ? CASE_STUDIES : {};
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const ext = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '';
 
@@ -553,7 +645,10 @@ function renderHome(){
         <div class="feature-side">
           <h4>Release log, 2026</h4>
           <ol class="release-log" reversed>${f.log.map(([d,t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ol>
-          <a class="btn" href="${esc(f.url)}"${ext(f.url)}>Visit intjsse.com</a>
+          <div class="cta-row" style="margin-top:0">
+            ${f.caseStudy && CS[f.caseStudy] ? `<a class="btn" href="#/case/${esc(f.caseStudy)}">Read the case study</a>` : ''}
+            <a class="btn ghost-dark" href="${esc(f.url)}"${ext(f.url)}>Visit intjsse.com</a>
+          </div>
         </div>
       </div>
     </section>
@@ -590,7 +685,12 @@ function workCard(w){
       ${w.org ? `<div class="org">${esc(w.org)}</div>` : ''}
       <p>${esc(w.blurb)}</p>
       ${w.points ? `<ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-      ${w.url ? `<a class="work-link" href="${esc(w.url)}"${ext(w.url)}>Visit the site</a>` : ''}
+      <div class="work-actions">
+        ${w.caseStudy && CS[w.caseStudy]
+          ? `<a class="btn btn-sm" href="#/case/${esc(w.caseStudy)}">See full case study</a>`
+          : `<span class="soon">Full case study coming soon</span>`}
+        ${w.url ? `<a class="work-link" href="${esc(w.url)}"${ext(w.url)}>Visit the site</a>` : ''}
+      </div>
       ${w.tags && !w.image ? `<div class="tags">${w.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     </div>
   </article>`;
@@ -652,6 +752,85 @@ function renderService(id){
   </div>`;
 }
 
+/* ---------- case-study pages ---------- */
+function csItem(i){ return Array.isArray(i) ? `<b>${esc(i[0])}</b> ${esc(i[1])}` : esc(i); }
+function csBlock(b){
+  if (b.p) return `<p>${esc(b.p)}</p>`;
+  if (b.note) return `<p class="cs-note">${esc(b.note)}</p>`;
+  if (b.list) return `<ul class="cs-list">${b.list.map(i => `<li>${csItem(i)}</li>`).join('')}</ul>`;
+  if (b.steps) return `<ol class="cs-steps">${b.steps.map(i => `<li>${csItem(i)}</li>`).join('')}</ol>`;
+  if (b.table) return `<div class="cs-table" role="region" aria-label="Table" tabindex="0"><table>
+      <thead><tr>${b.table.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${b.table.rows.map(r => `<tr>${r.map((c,i) => i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  if (b.layers) return `<div class="cs-layers" aria-label="System layers, top to bottom">${b.layers.map(([n,t,k]) =>
+      `<div class="layer ${k === 'stock' ? 'stock' : ''}"><b>${esc(n)}</b><span>${esc(t)}</span><em>${k === 'stock' ? 'Unchanged' : 'Custom'}</em></div>`).join('')}</div>`;
+  if (b.flow) return `<div class="cs-flow" aria-label="Architecture diagram">
+      <div class="flow-row">${b.flow.top.map(t => `<div class="node">${esc(t)}</div>`).join('')}</div>
+      <div class="flow-link" aria-hidden="true"></div>
+      <div class="node api">${esc(b.flow.middle)}</div>
+      <div class="flow-link split" aria-hidden="true"></div>
+      <div class="flow-row two">${b.flow.bottom.map(([h,t]) => `<div class="node backend"><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+    </div>`;
+  return '';
+}
+function renderCase(id){
+  const c = CS[id];
+  if (!c) return renderNotFound();
+  const svc = CONTENT.services.find(x => x.id === c.service);
+  const ids = Object.keys(CS), next = CS[ids[(ids.indexOf(id) + 1) % ids.length]], nextId = ids[(ids.indexOf(id) + 1) % ids.length];
+  return `
+  <div class="wrap">
+    <section class="cs-hero">
+      <a href="#/work/${esc(c.service)}" class="back-link">Back to ${esc(svc ? svc.navLabel.toLowerCase() : 'work')}</a>
+      <div><span class="eyebrow">Case study: ${esc(c.title)}</span></div>
+      <div class="cs-top">
+        <div>
+          <h1>${esc(c.headline)}</h1>
+          <p class="cs-lede">${esc(c.lede)}</p>
+          <div class="cta-row">
+            ${c.url ? `<a class="btn" href="${esc(c.url)}"${ext(c.url)}>${esc(c.urlLabel || 'Visit the site')}</a>` : ''}
+            <a class="btn ghost" href="#/contact">Talk to me about it</a>
+          </div>
+        </div>
+        <aside class="plate flat" aria-label="Project facts">
+          <div class="plate-top"><span>${esc(c.title.toUpperCase())}</span><span class="live"><i></i>${esc((c.facts.find(f => f[0] === 'Status') || ['', 'Live'])[1].split(',')[0])}</span></div>
+          <dl>${c.facts.filter(f => f[0] !== 'Status').map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="proof" role="list">${c.stats.map(([n,t]) => `<div role="listitem"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+
+    ${c.image ? `<figure class="cs-banner"><img src="${esc(c.image)}" alt="Summary banner for ${esc(c.title)}: highlights, stack and skills" width="1440" height="900"></figure>` : ''}
+
+    <div class="cs-body">
+      <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>${c.sections.map(s => `<li><a href="#/case/${esc(id)}" data-jump="cs-${esc(s.id)}">${esc(s.heading)}</a></li>`).join('')}</ol>
+      </nav>
+      <article class="cs-article">
+        ${c.sections.map(s => `<section id="cs-${esc(s.id)}"><h2>${esc(s.heading)}</h2>${s.blocks.map(csBlock).join('')}</section>`).join('')}
+        ${c.skills ? `<section><h2>Skills shown</h2><div class="tags">${c.skills.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></section>` : ''}
+      </article>
+    </div>
+
+    ${nextId !== id ? `<a class="cs-next" href="#/case/${esc(nextId)}"><span>Next case study</span><b>${esc(next.title)}</b></a>` : ''}
+
+    <div class="cta-band">
+      <h3>Want this kind of delivery on your product?</h3>
+      <a href="#/contact" class="btn">Start the conversation</a>
+    </div>
+  </div>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-jump]');
+  if (!a) return;
+  e.preventDefault();
+  const t = document.getElementById(a.dataset.jump);
+  if (t) { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
+});
+
 function renderContact(){
   return `
   <div class="wrap">
@@ -698,6 +877,7 @@ function route(){
   if (hash === '/') html = renderHome();
   else if (hash.startsWith('/work/')) { const id = hash.split('/work/')[1]; html = renderService(id); const s = CONTENT.services.find(x => x.id === id); if (s) title = s.cardTitle + ' | ' + CONTENT.shortName; }
   else if (hash.startsWith('/service/')) { location.replace('#/work/' + hash.split('/service/')[1]); return; }
+  else if (hash.startsWith('/case/')) { const id = hash.split('/case/')[1]; html = renderCase(id); if (CS[id]) title = CS[id].title + ' case study | ' + CONTENT.shortName; }
   else if (hash === '/contact') { html = renderContact(); title = 'Contact | ' + CONTENT.shortName; }
   else html = renderNotFound();
   const app = document.getElementById('app');
@@ -706,7 +886,8 @@ function route(){
   if (!firstLoad) { window.scrollTo(0, 0); app.focus({preventScroll:true}); }
   firstLoad = false;
   navEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu';
-  document.querySelectorAll('nav.links a').forEach(a => a.classList.toggle('active', a.getAttribute('data-route') === hash));
+  const activeRoute = hash.startsWith('/case/') && CS[hash.split('/case/')[1]] ? '/work/' + CS[hash.split('/case/')[1]].service : hash;
+  document.querySelectorAll('nav.links a').forEach(a => a.classList.toggle('active', a.getAttribute('data-route') === activeRoute));
 }
 window.addEventListener('hashchange', route);
 route();
